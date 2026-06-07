@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIDE A2 — Banque d'images</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f0; color: #222; }
+
+  header { background: #01696f; color: white; padding: 20px 32px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 1.6rem; font-weight: 700; }
+  header p { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+  .header-badge { background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; font-size: 0.85rem; white-space: nowrap; }
+
+  nav { background: white; padding: 12px 32px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  nav a { padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: all 0.18s; border: 1px solid transparent; }
+  nav a:hover { opacity: 0.8; transform: translateY(-1px); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+  .theme-section { margin-bottom: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); background: white; }
+  .theme-header { padding: 14px 20px; display: flex; align-items: center; gap: 12px; color: white; }
+  .theme-emoji { font-size: 1.5rem; }
+  .theme-title { font-size: 1.1rem; font-weight: 700; flex: 1; }
+  .theme-count { font-size: 0.8rem; opacity: 0.85; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 16px; gap: 12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: all 0.18s; background: #f8f8f8; }
+  .card:hover { border-color: #01696f; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .no-img { width: 100%; aspect-ratio: 4/3; background: #e9e9e9; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; }
+  .badge { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .cap { padding: 6px 8px 2px; font-size: 0.72rem; color: #555; line-height: 1.3; }
+  .code { padding: 2px 8px 8px; font-size: 0.7rem; font-weight: 700; }
+
+  /* Modal */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  .modal.open { display: flex; }
+  .modal-inner { background: white; border-radius: 12px; max-width: 800px; width: 100%; overflow: hidden; }
+  .modal-img { width: 100%; max-height: 500px; object-fit: contain; background: #111; display: block; }
+  .modal-info { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .modal-title { font-size: 1rem; font-weight: 600; }
+  .modal-sub { font-size: 0.85rem; color: #888; margin-top: 4px; }
+  .modal-close { background: #01696f; color: white; border: none; border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+  .modal-close:hover { background: #0c4e54; }
+
+  .gpt-box { background: #e8f5f5; border: 1px solid #01696f33; border-radius: 8px; padding: 14px 16px; margin: 0 16px 16px; font-size: 0.82rem; color: #01696f; }
+  .gpt-box strong { display: block; margin-bottom: 4px; }
+
+  footer { text-align: center; padding: 24px; color: #999; font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🇨🇭 FIDE A2 — Banque d'images</h1>
+    <p>Tâche 1 — Description d'image · 43 photos · 9 thèmes</p>
+  </div>
+  <span class="header-badge">French A2 Oral Coach</span>
+</header>
+
+<nav>
+  <a href="#sante" style="background:#dc354522; color:#dc3545; border-color:#dc354544">🏥 SANTÉ</a><a href="#transports" style="background:#0d6efd22; color:#0d6efd; border-color:#0d6efd44">🚌 TRANSPORTS</a><a href="#logement" style="background:#19875422; color:#198754; border-color:#19875444">🏠 LOGEMENT</a><a href="#travail" style="background:#fd7e1422; color:#fd7e14; border-color:#fd7e1444">💼 TRAVAIL</a><a href="#achats" style="background:#6c757d22; color:#6c757d; border-color:#6c757d44">🛒 ACHATS / ALIMENTATION</a><a href="#ecole" style="background:#6f42c122; color:#6f42c1; border-color:#6f42c144">🏫 ÉCOLE / FORMATION</a><a href="#administration" style="background:#0dcaf022; color:#0dcaf0; border-color:#0dcaf044">🏛️ ADMINISTRATION</a><a href="#loisirs" style="background:#d6338422; color:#d63384; border-color:#d6338444">⚽ LOISIRS / SPORT</a><a href="#quotidien" style="background:#20c99722; color:#20c997; border-color:#20c99744">👨‍👩‍👧 VIE QUOTIDIENNE</a>
+</nav>
+
+<main>
+
+    <section class="theme-section" id="sante">
+        <div class="theme-header" style="background:#dc3545">
+            <span class="theme-emoji">🏥</span>
+            <span class="theme-title">SANTÉ</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="sante" data-num="1" onclick="showFull('sante_1.jpg', 'Médecin avec patient', 'SANTÉ — Photo 1')">
+            <div class="badge" style="background:#dc3545">1</div>
+            <img src="images/sante_1.jpg" alt="Médecin avec patient" loading="lazy">
+            <div class="cap">Médecin avec patient</div>
+            <div class="code" style="color:#dc3545">#SAN1</div>
+        </div>
+        <div class="card" data-theme="sante" data-num="2" onclick="showFull('sante_2.jpg', 'Salle d'attente clinique', 'SANTÉ — Photo 2')">
+            <div class="badge" style="background:#dc3545">2</div>
+            <img src="images/sante_2.jpg" alt="Salle d'attente clinique" loading="lazy">
+            <div class="cap">Salle d'attente clinique</div>
+            <div class="code" style="color:#dc3545">#SAN2</div>
+        </div>
+        <div class="card" data-theme="sante" data-num="3" onclick="showFull('sante_3.jpg', 'Pharmacien au comptoir', 'SANTÉ — Photo 3')">
+            <div class="badge" style="background:#dc3545">3</div>
+            <img src="images/sante_3.jpg" alt="Pharmacien au comptoir" loading="lazy">
+            <div class="cap">Pharmacien au comptoir</div>
+            <div class="code" style="color:#dc3545">#SAN3</div>
+        </div>
+        <div class="card" data-theme="sante" data-num="4" onclick="showFull('sante_4.jpg', 'Ambulance — personnel', 'SANTÉ — Photo 4')">
+            <div class="badge" style="background:#dc3545">4</div>
+            <img src="images/sante_4.jpg" alt="Ambulance — personnel" loading="lazy">
+            <div class="cap">Ambulance — personnel</div>
+            <div class="code" style="color:#dc3545">#SAN4</div>
+        </div>
+        <div class="card" data-theme="sante" data-num="5" onclick="showFull('sante_5.jpg', 'Pharmacienne au comptoir', 'SANTÉ — Photo 5')">
+            <div class="badge" style="background:#dc3545">5</div>
+            <img src="images/sante_5.jpg" alt="Pharmacienne au comptoir" loading="lazy">
+            <div class="cap">Pharmacienne au comptoir</div>
+            <div class="code" style="color:#dc3545">#SAN5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="transports">
+        <div class="theme-header" style="background:#0d6efd">
+            <span class="theme-emoji">🚌</span>
+            <span class="theme-title">TRANSPORTS</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="transports" data-num="1" onclick="showFull('transports_1.jpg', 'Arrêt de bus', 'TRANSPORTS — Photo 1')">
+            <div class="badge" style="background:#0d6efd">1</div>
+            <img src="images/transports_1.jpg" alt="Arrêt de bus" loading="lazy">
+            <div class="cap">Arrêt de bus</div>
+            <div class="code" style="color:#0d6efd">#TRA1</div>
+        </div>
+        <div class="card" data-theme="transports" data-num="2" onclick="showFull('transports_2.jpg', 'Arrêt — vue de dos', 'TRANSPORTS — Photo 2')">
+            <div class="badge" style="background:#0d6efd">2</div>
+            <img src="images/transports_2.jpg" alt="Arrêt — vue de dos" loading="lazy">
+            <div class="cap">Arrêt — vue de dos</div>
+            <div class="code" style="color:#0d6efd">#TRA2</div>
+        </div>
+        <div class="card" data-theme="transports" data-num="3" onclick="showFull('transports_3.jpg', 'Quai de gare Zurich', 'TRANSPORTS — Photo 3')">
+            <div class="badge" style="background:#0d6efd">3</div>
+            <img src="images/transports_3.jpg" alt="Quai de gare Zurich" loading="lazy">
+            <div class="cap">Quai de gare Zurich</div>
+            <div class="code" style="color:#0d6efd">#TRA3</div>
+        </div>
+        <div class="card" data-theme="transports" data-num="4" onclick="showFull('transports_4.jpg', 'Hall gare Zurich HB', 'TRANSPORTS — Photo 4')">
+            <div class="badge" style="background:#0d6efd">4</div>
+            <img src="images/transports_4.jpg" alt="Hall gare Zurich HB" loading="lazy">
+            <div class="cap">Hall gare Zurich HB</div>
+            <div class="code" style="color:#0d6efd">#TRA4</div>
+        </div>
+        <div class="card" data-theme="transports" data-num="5" onclick="showFull('transports_5.jpg', 'Quai gare Argovie', 'TRANSPORTS — Photo 5')">
+            <div class="badge" style="background:#0d6efd">5</div>
+            <img src="images/transports_5.jpg" alt="Quai gare Argovie" loading="lazy">
+            <div class="cap">Quai gare Argovie</div>
+            <div class="code" style="color:#0d6efd">#TRA5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="logement">
+        <div class="theme-header" style="background:#198754">
+            <span class="theme-emoji">🏠</span>
+            <span class="theme-title">LOGEMENT</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="logement" data-num="1" onclick="showFull('logement_1.jpg', 'Agent immobilier', 'LOGEMENT — Photo 1')">
+            <div class="badge" style="background:#198754">1</div>
+            <img src="images/logement_1.jpg" alt="Agent immobilier" loading="lazy">
+            <div class="cap">Agent immobilier</div>
+            <div class="code" style="color:#198754">#LOG1</div>
+        </div>
+        <div class="card" data-theme="logement" data-num="2" onclick="showFull('logement_2.jpg', 'Poignée de main — porte', 'LOGEMENT — Photo 2')">
+            <div class="badge" style="background:#198754">2</div>
+            <img src="images/logement_2.jpg" alt="Poignée de main — porte" loading="lazy">
+            <div class="cap">Poignée de main — porte</div>
+            <div class="code" style="color:#198754">#LOG2</div>
+        </div>
+        <div class="card" data-theme="logement" data-num="3" onclick="showFull('logement_3.jpg', 'Famille cuisine dîner', 'LOGEMENT — Photo 3')">
+            <div class="badge" style="background:#198754">3</div>
+            <img src="images/logement_3.jpg" alt="Famille cuisine dîner" loading="lazy">
+            <div class="cap">Famille cuisine dîner</div>
+            <div class="code" style="color:#198754">#LOG3</div>
+        </div>
+        <div class="card" data-theme="logement" data-num="4" onclick="showFull('logement_4.jpg', 'Adulte et enfant cuisinent', 'LOGEMENT — Photo 4')">
+            <div class="badge" style="background:#198754">4</div>
+            <img src="images/logement_4.jpg" alt="Adulte et enfant cuisinent" loading="lazy">
+            <div class="cap">Adulte et enfant cuisinent</div>
+            <div class="code" style="color:#198754">#LOG4</div>
+        </div>
+        <div class="card" data-theme="logement" data-num="5" onclick="showFull('logement_5.jpg', 'Famille en tabliers', 'LOGEMENT — Photo 5')">
+            <div class="badge" style="background:#198754">5</div>
+            <img src="images/logement_5.jpg" alt="Famille en tabliers" loading="lazy">
+            <div class="cap">Famille en tabliers</div>
+            <div class="code" style="color:#198754">#LOG5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="travail">
+        <div class="theme-header" style="background:#fd7e14">
+            <span class="theme-emoji">💼</span>
+            <span class="theme-title">TRAVAIL</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="travail" data-num="1" onclick="showFull('travail_1.jpg', 'Entretien d'embauche', 'TRAVAIL — Photo 1')">
+            <div class="badge" style="background:#fd7e14">1</div>
+            <img src="images/travail_1.jpg" alt="Entretien d'embauche" loading="lazy">
+            <div class="cap">Entretien d'embauche</div>
+            <div class="code" style="color:#fd7e14">#TRA1</div>
+        </div>
+        <div class="card" data-theme="travail" data-num="2" onclick="showFull('travail_2.jpg', 'Poignée de main après entretien', 'TRAVAIL — Photo 2')">
+            <div class="badge" style="background:#fd7e14">2</div>
+            <img src="images/travail_2.jpg" alt="Poignée de main après entretien" loading="lazy">
+            <div class="cap">Poignée de main après entretien</div>
+            <div class="code" style="color:#fd7e14">#TRA2</div>
+        </div>
+        <div class="card" data-theme="travail" data-num="3" onclick="showFull('travail_3.jpg', 'Femme fait présentation', 'TRAVAIL — Photo 3')">
+            <div class="badge" style="background:#fd7e14">3</div>
+            <img src="images/travail_3.jpg" alt="Femme fait présentation" loading="lazy">
+            <div class="cap">Femme fait présentation</div>
+            <div class="code" style="color:#fd7e14">#TRA3</div>
+        </div>
+        <div class="card" data-theme="travail" data-num="4" onclick="showFull('travail_4.jpg', 'Réunion avec laptops', 'TRAVAIL — Photo 4')">
+            <div class="badge" style="background:#fd7e14">4</div>
+            <img src="images/travail_4.jpg" alt="Réunion avec laptops" loading="lazy">
+            <div class="cap">Réunion avec laptops</div>
+            <div class="code" style="color:#fd7e14">#TRA4</div>
+        </div>
+        <div class="card" data-theme="travail" data-num="5" onclick="showFull('travail_5.jpg', 'Offre d'emploi', 'TRAVAIL — Photo 5')">
+            <div class="badge" style="background:#fd7e14">5</div>
+            <img src="images/travail_5.jpg" alt="Offre d'emploi" loading="lazy">
+            <div class="cap">Offre d'emploi</div>
+            <div class="code" style="color:#fd7e14">#TRA5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="achats">
+        <div class="theme-header" style="background:#6c757d">
+            <span class="theme-emoji">🛒</span>
+            <span class="theme-title">ACHATS / ALIMENTATION</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="achats" data-num="1" onclick="showFull('achats_1.jpg', 'Caisse supermarché', 'ACHATS / ALIMENTATION — Photo 1')">
+            <div class="badge" style="background:#6c757d">1</div>
+            <img src="images/achats_1.jpg" alt="Caisse supermarché" loading="lazy">
+            <div class="cap">Caisse supermarché</div>
+            <div class="code" style="color:#6c757d">#ACH1</div>
+        </div>
+        <div class="card" data-theme="achats" data-num="2" onclick="showFull('achats_2.jpg', 'Caissier scanne produits', 'ACHATS / ALIMENTATION — Photo 2')">
+            <div class="badge" style="background:#6c757d">2</div>
+            <img src="images/achats_2.jpg" alt="Caissier scanne produits" loading="lazy">
+            <div class="cap">Caissier scanne produits</div>
+            <div class="code" style="color:#6c757d">#ACH2</div>
+        </div>
+        <div class="card" data-theme="achats" data-num="3" onclick="showFull('achats_3.jpg', 'Légumes au marché', 'ACHATS / ALIMENTATION — Photo 3')">
+            <div class="badge" style="background:#6c757d">3</div>
+            <img src="images/achats_3.jpg" alt="Légumes au marché" loading="lazy">
+            <div class="cap">Légumes au marché</div>
+            <div class="code" style="color:#6c757d">#ACH3</div>
+        </div>
+        <div class="card" data-theme="achats" data-num="4" onclick="showFull('achats_4.jpg', 'Famille choisit fruits', 'ACHATS / ALIMENTATION — Photo 4')">
+            <div class="badge" style="background:#6c757d">4</div>
+            <img src="images/achats_4.jpg" alt="Famille choisit fruits" loading="lazy">
+            <div class="cap">Famille choisit fruits</div>
+            <div class="code" style="color:#6c757d">#ACH4</div>
+        </div>
+        <div class="card" data-theme="achats" data-num="5" onclick="showFull('achats_5.jpg', 'Serveuse prend commande', 'ACHATS / ALIMENTATION — Photo 5')">
+            <div class="badge" style="background:#6c757d">5</div>
+            <img src="images/achats_5.jpg" alt="Serveuse prend commande" loading="lazy">
+            <div class="cap">Serveuse prend commande</div>
+            <div class="code" style="color:#6c757d">#ACH5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="ecole">
+        <div class="theme-header" style="background:#6f42c1">
+            <span class="theme-emoji">🏫</span>
+            <span class="theme-title">ÉCOLE / FORMATION</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="ecole" data-num="1" onclick="showFull('ecole_1.jpg', 'Enseignant et parents', 'ÉCOLE / FORMATION — Photo 1')">
+            <div class="badge" style="background:#6f42c1">1</div>
+            <img src="images/ecole_1.jpg" alt="Enseignant et parents" loading="lazy">
+            <div class="cap">Enseignant et parents</div>
+            <div class="code" style="color:#6f42c1">#ECO1</div>
+        </div>
+        <div class="card" data-theme="ecole" data-num="2" onclick="showFull('ecole_2.jpg', 'Enseignant et documents', 'ÉCOLE / FORMATION — Photo 2')">
+            <div class="badge" style="background:#6f42c1">2</div>
+            <img src="images/ecole_2.jpg" alt="Enseignant et documents" loading="lazy">
+            <div class="cap">Enseignant et documents</div>
+            <div class="code" style="color:#6f42c1">#ECO2</div>
+        </div>
+        <div class="card" data-theme="ecole" data-num="3" onclick="showFull('ecole_3.jpg', 'Femme — cours en ligne', 'ÉCOLE / FORMATION — Photo 3')">
+            <div class="badge" style="background:#6f42c1">3</div>
+            <img src="images/ecole_3.jpg" alt="Femme — cours en ligne" loading="lazy">
+            <div class="cap">Femme — cours en ligne</div>
+            <div class="code" style="color:#6f42c1">#ECO3</div>
+        </div>
+        <div class="card" data-theme="ecole" data-num="4" onclick="showFull('ecole_4.jpg', 'Appel téléphonique', 'ÉCOLE / FORMATION — Photo 4')">
+            <div class="badge" style="background:#6f42c1">4</div>
+            <img src="images/ecole_4.jpg" alt="Appel téléphonique" loading="lazy">
+            <div class="cap">Appel téléphonique</div>
+            <div class="code" style="color:#6f42c1">#ECO4</div>
+        </div>
+        <div class="card" data-theme="ecole" data-num="5" onclick="showFull('ecole_5.jpg', 'Cours de langue', 'ÉCOLE / FORMATION — Photo 5')">
+            <div class="badge" style="background:#6f42c1">5</div>
+            <div class="no-img">N/A</div>
+            <div class="cap">Cours de langue</div>
+            <div class="code" style="color:#6f42c1">#ECO5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="administration">
+        <div class="theme-header" style="background:#0dcaf0">
+            <span class="theme-emoji">🏛️</span>
+            <span class="theme-title">ADMINISTRATION</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="administration" data-num="1" onclick="showFull('administration_1.jpg', 'Accueil bureau', 'ADMINISTRATION — Photo 1')">
+            <div class="badge" style="background:#0dcaf0">1</div>
+            <img src="images/administration_1.jpg" alt="Accueil bureau" loading="lazy">
+            <div class="cap">Accueil bureau</div>
+            <div class="code" style="color:#0dcaf0">#ADM1</div>
+        </div>
+        <div class="card" data-theme="administration" data-num="2" onclick="showFull('administration_2.jpg', 'Agence Swisscom', 'ADMINISTRATION — Photo 2')">
+            <div class="badge" style="background:#0dcaf0">2</div>
+            <img src="images/administration_2.jpg" alt="Agence Swisscom" loading="lazy">
+            <div class="cap">Agence Swisscom</div>
+            <div class="code" style="color:#0dcaf0">#ADM2</div>
+        </div>
+        <div class="card" data-theme="administration" data-num="3" onclick="showFull('administration_3.jpg', 'Réunion bancaire', 'ADMINISTRATION — Photo 3')">
+            <div class="badge" style="background:#0dcaf0">3</div>
+            <img src="images/administration_3.jpg" alt="Réunion bancaire" loading="lazy">
+            <div class="cap">Réunion bancaire</div>
+            <div class="code" style="color:#0dcaf0">#ADM3</div>
+        </div>
+        <div class="card" data-theme="administration" data-num="4" onclick="showFull('administration_4.jpg', 'Façade banque Zurich', 'ADMINISTRATION — Photo 4')">
+            <div class="badge" style="background:#0dcaf0">4</div>
+            <img src="images/administration_4.jpg" alt="Façade banque Zurich" loading="lazy">
+            <div class="cap">Façade banque Zurich</div>
+            <div class="code" style="color:#0dcaf0">#ADM4</div>
+        </div>
+        <div class="card" data-theme="administration" data-num="5" onclick="showFull('administration_5.jpg', 'Réceptionniste', 'ADMINISTRATION — Photo 5')">
+            <div class="badge" style="background:#0dcaf0">5</div>
+            <div class="no-img">N/A</div>
+            <div class="cap">Réceptionniste</div>
+            <div class="code" style="color:#0dcaf0">#ADM5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="loisirs">
+        <div class="theme-header" style="background:#d63384">
+            <span class="theme-emoji">⚽</span>
+            <span class="theme-title">LOISIRS / SPORT</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="loisirs" data-num="1" onclick="showFull('loisirs_1.jpg', 'Parachute enfants', 'LOISIRS / SPORT — Photo 1')">
+            <div class="badge" style="background:#d63384">1</div>
+            <img src="images/loisirs_1.jpg" alt="Parachute enfants" loading="lazy">
+            <div class="cap">Parachute enfants</div>
+            <div class="code" style="color:#d63384">#LOI1</div>
+        </div>
+        <div class="card" data-theme="loisirs" data-num="2" onclick="showFull('loisirs_2.jpg', 'Football adulte-enfant', 'LOISIRS / SPORT — Photo 2')">
+            <div class="badge" style="background:#d63384">2</div>
+            <img src="images/loisirs_2.jpg" alt="Football adulte-enfant" loading="lazy">
+            <div class="cap">Football adulte-enfant</div>
+            <div class="code" style="color:#d63384">#LOI2</div>
+        </div>
+        <div class="card" data-theme="loisirs" data-num="3" onclick="showFull('loisirs_3.jpg', 'Toboggan dans parc', 'LOISIRS / SPORT — Photo 3')">
+            <div class="badge" style="background:#d63384">3</div>
+            <img src="images/loisirs_3.jpg" alt="Toboggan dans parc" loading="lazy">
+            <div class="cap">Toboggan dans parc</div>
+            <div class="code" style="color:#d63384">#LOI3</div>
+        </div>
+        <div class="card" data-theme="loisirs" data-num="4" onclick="showFull('loisirs_4.jpg', 'Couple au restaurant', 'LOISIRS / SPORT — Photo 4')">
+            <div class="badge" style="background:#d63384">4</div>
+            <img src="images/loisirs_4.jpg" alt="Couple au restaurant" loading="lazy">
+            <div class="cap">Couple au restaurant</div>
+            <div class="code" style="color:#d63384">#LOI4</div>
+        </div>
+        <div class="card" data-theme="loisirs" data-num="5" onclick="showFull('loisirs_5.jpg', 'Famille cuisine', 'LOISIRS / SPORT — Photo 5')">
+            <div class="badge" style="background:#d63384">5</div>
+            <img src="images/loisirs_5.jpg" alt="Famille cuisine" loading="lazy">
+            <div class="cap">Famille cuisine</div>
+            <div class="code" style="color:#d63384">#LOI5</div>
+        </div></div>
+    </section>
+    <section class="theme-section" id="quotidien">
+        <div class="theme-header" style="background:#20c997">
+            <span class="theme-emoji">👨‍👩‍👧</span>
+            <span class="theme-title">VIE QUOTIDIENNE</span>
+            <span class="theme-count">5 photos</span>
+        </div>
+        <div class="grid">
+        <div class="card" data-theme="quotidien" data-num="1" onclick="showFull('quotidien_1.jpg', 'Famille déjeune', 'VIE QUOTIDIENNE — Photo 1')">
+            <div class="badge" style="background:#20c997">1</div>
+            <img src="images/quotidien_1.jpg" alt="Famille déjeune" loading="lazy">
+            <div class="cap">Famille déjeune</div>
+            <div class="code" style="color:#20c997">#QUO1</div>
+        </div>
+        <div class="card" data-theme="quotidien" data-num="2" onclick="showFull('quotidien_2.jpg', 'Adulte et enfant cuisinent', 'VIE QUOTIDIENNE — Photo 2')">
+            <div class="badge" style="background:#20c997">2</div>
+            <img src="images/quotidien_2.jpg" alt="Adulte et enfant cuisinent" loading="lazy">
+            <div class="cap">Adulte et enfant cuisinent</div>
+            <div class="code" style="color:#20c997">#QUO2</div>
+        </div>
+        <div class="card" data-theme="quotidien" data-num="3" onclick="showFull('quotidien_3.jpg', 'Mère et fille courses', 'VIE QUOTIDIENNE — Photo 3')">
+            <div class="badge" style="background:#20c997">3</div>
+            <img src="images/quotidien_3.jpg" alt="Mère et fille courses" loading="lazy">
+            <div class="cap">Mère et fille courses</div>
+            <div class="code" style="color:#20c997">#QUO3</div>
+        </div>
+        <div class="card" data-theme="quotidien" data-num="4" onclick="showFull('quotidien_4.jpg', 'Appel téléphonique', 'VIE QUOTIDIENNE — Photo 4')">
+            <div class="badge" style="background:#20c997">4</div>
+            <img src="images/quotidien_4.jpg" alt="Appel téléphonique" loading="lazy">
+            <div class="cap">Appel téléphonique</div>
+            <div class="code" style="color:#20c997">#QUO4</div>
+        </div>
+        <div class="card" data-theme="quotidien" data-num="5" onclick="showFull('quotidien_5.jpg', 'Réunion de famille', 'VIE QUOTIDIENNE — Photo 5')">
+            <div class="badge" style="background:#20c997">5</div>
+            <img src="images/quotidien_5.jpg" alt="Réunion de famille" loading="lazy">
+            <div class="cap">Réunion de famille</div>
+            <div class="code" style="color:#20c997">#QUO5</div>
+        </div></div>
+    </section>
+</main>
+
+<footer>FIDE A2 Oral Coach · Genève · 2026 · Tous droits réservés</footer>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-inner">
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-info">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-sub" id="modal-sub">Cliquez pour fermer</div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕ Fermer</button>
+    </div>
+    <div class="gpt-box">
+      <strong>💬 Pour le GPT :</strong>
+      Pour utiliser cette image dans la simulation : ouvre cette page, note le thème et le numéro — le GPT appellera la photo par son code (ex: #SAN1, #TRA3).
+    </div>
+  </div>
+</div>
+
+<script>
+function showFull(fname, cap, title) {
+  document.getElementById('modal-img').src = 'images/' + fname;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-sub').textContent = cap;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal').classList.remove('open'); });
+</script>
+</body>
+</html>
